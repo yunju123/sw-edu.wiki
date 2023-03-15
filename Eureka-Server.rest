@@ -28,4 +28,19 @@ spec:
       targetPort: 8761
   selector:
     app: eureka-server
+---
+kind: Route
+apiVersion: route.openshift.io/v1
+metadata:
+  name: sw-edu-eureka
+  namespace: sw-edu
+spec:
+  host: sw-edu-eureka.211-34-231-82.nip.io
+  to:
+    kind: Service
+    name: eureka-server
+    weight: 100
+  port:
+    targetPort: eureka
+  wildcardPolicy: None
 ```
