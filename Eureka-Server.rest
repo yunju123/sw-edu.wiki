@@ -12,4 +12,6 @@ spec:
       image: ktedu.duckdns.org:40002/edu/springcloud/eureka:latest
       ports:
         - containerPort: 8761
+  imagePullSecrets:
+    - name: edu-habor
 ```
