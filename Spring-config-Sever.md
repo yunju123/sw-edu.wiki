@@ -17,4 +17,18 @@ spec:
         - containerPort: 8888
   imagePullSecrets:
     - name: edu-habor
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: config-server
+  namespace: sw-edu
+spec:
+  selector:
+    app: config-server
+  ports:
+    - name: config-server
+      protocol: TCP
+      port: 8888
+      targetPort: 8888
 ```
