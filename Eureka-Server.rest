@@ -14,4 +14,18 @@ spec:
         - containerPort: 8761
   imagePullSecrets:
     - name: edu-habor
+---
+kind: Service
+apiVersion: v1
+metadata:
+  name: eureka-server
+  namespace: sw-edu
+spec:
+  ports:
+    - name: eureka
+      protocol: TCP
+      port: 8761
+      targetPort: 8761
+  selector:
+    app: eureka-server
 ```
