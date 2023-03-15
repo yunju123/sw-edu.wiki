@@ -1,4 +1,4 @@
-apiVersion: v1
+yaml<apiVersion: v1
 kind: Pod
 metadata:
   name: eureka-server
@@ -10,4 +10,4 @@ spec:
     - name: eureka-server
       image: ktedu.duckdns.org:40002/edu/springcloud/eureka:latest
       ports:
-        - containerPort: 8761
+        - containerPort: 8761>
