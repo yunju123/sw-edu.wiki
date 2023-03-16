@@ -67,6 +67,8 @@ kind: Deployment
 metadata:
   name: cloud-workshop-{이름으로변경}
   namespace: sw-edu
+  annotations:
+    "sidecar.jaegertracing.io/inject": "true"
 spec:
   replicas: 1
   selector:
