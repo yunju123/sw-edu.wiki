@@ -83,4 +83,18 @@ spec:
                 name: cloud-workshop-{이름으로변경}
       imagePullSecrets:
         - name: edu-habor   
+---
+apiVersion: route.openshift.io/v1
+kind: Route
+metadata:
+  name: cloud-workshop-{이름으로변경}
+  namespace: sw-edu
+spec:
+  host: cloud-workshop-{이름으로변경}.211-34-231-82.nip.io
+  to:
+    kind: Service
+    name: cloud-workshop-{이름으로변경}
+  port:
+    targetPort: workshop
+
 ```
