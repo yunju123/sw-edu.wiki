@@ -2,13 +2,13 @@
 apiVersion: v1
 kind: Pod
 metadata:
-  name: cloud-workshop-{이름으로 변경}
+  name: cloud-workshop-{이름으로변경}
   namespace: sw-edu
   labels:
-    app: cloud-workshop-{이름으로 변경}
+    app: cloud-workshop-{이름으로변경}
 spec:
   containers:
-    - name: cloud-workshop-{이름으로 변경}
+    - name: cloud-workshop-{이름으로변경}
       image: 'ktedu.duckdns.org:40002/edu/springcloud/workshop:1.0'   
       ports:
         - containerPort: 8080
@@ -17,9 +17,18 @@ spec:
           value: 'okd'
         - name: TZ
           value: Asia/Seoul
-        envFrom:
-          - configMapRef:
-              name: cloud-workshop-{이름으로 변경}
+      envFrom:
+        - configMapRef:
+            name: cloud-workshop-{이름으로변경}
   imagePullSecrets:
-    - name: edu-habor        
+    - name: edu-habor    
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: cloud-workshop-joohyun
+  namespace: sw-edu
+data:
+  PROPERTIES_NAME: joohyun-okd
+  PROPERTIES_NUMBER: '100000' 
 ```
