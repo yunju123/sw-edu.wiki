@@ -57,6 +57,7 @@ metadata:
   annotations:
     "sidecar.jaegertracing.io/inject": "true"
 spec:
+  replicas: 1
   selector:
     matchLabels:
       app: cloud-workshop-{이름으로변경}
