@@ -49,13 +49,24 @@ spec:
   selector:
     app: cloud-workshop-{이름으로변경}
 ---
+apiVersion: route.openshift.io/v1
+kind: Route
+metadata:
+  name: cloud-workshop-{이름으로변경}
+  namespace: sw-edu
+spec:
+  host: cloud-workshop-{이름으로변경}.211-34-231-82.nip.io
+  to:
+    kind: Service
+    name: cloud-workshop-{이름으로변경}
+  port:
+    targetPort: workshop
+---
 apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: cloud-workshop-{이름으로변경}
   namespace: sw-edu
-  annotations:
-    "sidecar.jaegertracing.io/inject": "true"
 spec:
   replicas: 1
   selector:
@@ -84,18 +95,4 @@ spec:
                 name: cloud-workshop-{이름으로변경}
       imagePullSecrets:
         - name: edu-habor   
----
-apiVersion: route.openshift.io/v1
-kind: Route
-metadata:
-  name: cloud-workshop-{이름으로변경}
-  namespace: sw-edu
-spec:
-  host: cloud-workshop-{이름으로변경}.211-34-231-82.nip.io
-  to:
-    kind: Service
-    name: cloud-workshop-{이름으로변경}
-  port:
-    targetPort: workshop
-
 ```
