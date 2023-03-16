@@ -9,7 +9,7 @@ metadata:
 spec:
   containers:
     - name: cloud-workshop-{이름으로변경}
-      image: 'ktedu.duckdns.org:40002/edu/springcloud/workshop:1.0'   
+      image: 'ktedu.duckdns.org:40002/edu/springcloud/workshop:1.1'   
       ports:
         - containerPort: 8080
       env:
