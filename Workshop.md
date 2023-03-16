@@ -34,4 +34,19 @@ metadata:
 data:
   PROPERTIES_NAME: joohyun-okd
   PROPERTIES_NUMBER: '100000' 
+---
+kind: Service
+apiVersion: v1
+metadata:
+  name: cloud-workshop-joohyun
+  namespace: sw-edu
+spec:
+  ports:
+    - name: workshop
+      protocol: TCP
+      port: 8080
+      targetPort: 8080
+  selector:
+    app: cloud-workshop-joohyun
+
 ```
