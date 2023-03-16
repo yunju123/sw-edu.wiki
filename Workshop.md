@@ -14,9 +14,11 @@ spec:
         - containerPort: 8080
       env:
         - name: SPRING_PROFILES_ACTIVE
-          value: 'okd'
+          value: okd
         - name: TZ
           value: Asia/Seoul
+        - name: eureka.client.serviceUrl.defaultZone
+          value: http://eureka-server:8761/eureka
       envFrom:
         - configMapRef:
             name: cloud-workshop-{이름으로변경}
