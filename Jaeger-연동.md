@@ -1,3 +1,4 @@
+```
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -32,4 +33,5 @@ spec:
             - configMapRef:
                 name: cloud-workshop-{이름으로변경}
       imagePullSecrets:
-        - name: edu-habor   
+        - name: edu-habor
+```
