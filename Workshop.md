@@ -29,16 +29,16 @@ spec:
 apiVersion: v1
 kind: ConfigMap
 metadata:
-  name: cloud-workshop-joohyun
+  name: cloud-workshop-{이름으로변경}
   namespace: sw-edu
 data:
-  PROPERTIES_NAME: joohyun-okd
+  PROPERTIES_NAME: {이름}-okd
   PROPERTIES_NUMBER: '100000' 
 ---
 kind: Service
 apiVersion: v1
 metadata:
-  name: cloud-workshop-joohyun
+  name: cloud-workshop-{이름으로변경}
   namespace: sw-edu
 spec:
   ports:
@@ -47,6 +47,6 @@ spec:
       port: 8080
       targetPort: 8080
   selector:
-    app: cloud-workshop-joohyun
+    app: cloud-workshop-{이름으로변경}
 
 ```
