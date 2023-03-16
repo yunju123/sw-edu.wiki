@@ -12,6 +12,14 @@ spec:
       image: 'ktedu.duckdns.org:40002/edu/springcloud/workshop:1.0'   
       ports:
         - containerPort: 8080
+      env:
+        - name: SPRING_PROFILES_ACTIVE
+          value: 'okd'
+        - name: TZ
+          value: Asia/Seoul
+        envFrom:
+          - configMapRef:
+              name: cloud-workshop-{이름으로 변경}
   imagePullSecrets:
     - name: edu-habor        
 ```
