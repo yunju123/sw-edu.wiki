@@ -65,6 +65,7 @@ spec:
     metadata:
       labels:
         app: cloud-workshop-{이름으로변경}
+        title: cloud-workshop
     spec:
       containers:
         - name: cloud-workshop-{이름으로변경}
