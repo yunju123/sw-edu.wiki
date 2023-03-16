@@ -48,5 +48,40 @@ spec:
       targetPort: 8080
   selector:
     app: cloud-workshop-{이름으로변경}
-
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: cloud-workshop-{이름으로변경}
+  annotations:
+    "sidecar.jaegertracing.io/inject": "true"
+spec:
+  selector:
+    matchLabels:
+      app: cloud-workshop-{이름으로변경}
+  template:
+    metadata:
+      labels:
+        app: cloud-workshop-{이름으로변경}
+    spec:
+      containers:
+      - name: myapp
+        image: acme/myapp:myversion
+      containers:
+      - name: cloud-workshop-{이름으로변경}
+        image: 'ktedu.duckdns.org:40002/edu/springcloud/workshop:1.1'   
+        ports:
+          - containerPort: 8080
+        env:
+          - name: SPRING_PROFILES_ACTIVE
+            value: okd
+          - name: TZ
+            value: Asia/Seoul
+          - name: eureka.client.serviceUrl.defaultZone
+            value: http://eureka-server:8761/eureka
+        envFrom:
+          - configMapRef:
+              name: cloud-workshop-{이름으로변경}
+    imagePullSecrets:
+      - name: edu-habor   
 ```
