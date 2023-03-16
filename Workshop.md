@@ -66,9 +66,6 @@ spec:
         app: cloud-workshop-{이름으로변경}
     spec:
       containers:
-        - name: myapp
-          image: acme/myapp:myversion
-      containers:
         - name: cloud-workshop-{이름으로변경}
           image: 'ktedu.duckdns.org:40002/edu/springcloud/workshop:1.1'   
           ports:
